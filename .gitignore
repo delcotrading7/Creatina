@@ -1,0 +1,13 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling
+node_modules/
+.netlify/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

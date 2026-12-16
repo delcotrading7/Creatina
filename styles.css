@@ -1,0 +1,46 @@
+:root{
+  --bg:#041914; --card:#072521; --muted:#9fbfb0; --accent:#0f7a52; --gold:#c9a24a; --white:#eef6f4;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#02120e);color:var(--white);min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+.topbar h1{margin:0;font-size:1rem}
+.actions button{margin-left:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white);padding:8px 10px;border-radius:10px}
+.container{padding:14px}
+.card{background:linear-gradient(180deg,var(--card),#052a22);padding:12px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03)}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-header .left-controls button, .cal-header .right-controls button{margin-right:6px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calendar .day{padding:12px;border-radius:10px;text-align:center;font-size:0.95rem;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+.calendar .weekdays{font-size:0.75rem;opacity:0.7}
+.calendar .day.neutral{background:transparent;color:var(--muted)}
+.calendar .day.taken{background:linear-gradient(180deg,#0ab06f,#0b7a52);color:#02120f;border:1px solid rgba(0,0,0,0.2)}
+.calendar .day.missed{background:linear-gradient(180deg,#d45a5a,#9b2b2b);color:#fff;border:1px solid rgba(0,0,0,0.2)}
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.7))}
+.modal.hidden{display:none}
+.modal-content{width:320px;background:linear-gradient(180deg,#082a20,#07221a);padding:16px;border-radius:12px}
+.pill{display:inline-block;padding:8px 12px;border-radius:999px;font-size:0.95rem;margin:6px 0}
+.pill.green{background:linear-gradient(90deg,#0ea86b,#0b7a52);color:#02120f}
+.pill.red{background:linear-gradient(90deg,#ff6b6b,#b03030);color:white}
+.choices{display:flex;flex-direction:column;align-items:center}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+@media(max-width:640px){
+  .modal-content{width:92%}
+  .calendar .day{padding:10px}
+}
+
+/* Premium emerald + gold tweaks */
+.topbar{border-bottom:1px solid rgba(201,162,74,0.04);background:linear-gradient(180deg,rgba(2,8,6,0.75),rgba(2,6,5,0.65))}
+.topbar h1{color:var(--gold);letter-spacing:0.6px}
+.center-controls{display:flex;gap:8px;align-items:center}
+select#monthSelect, select#yearSelect{background:transparent;color:var(--white);border:1px solid rgba(201,162,74,0.12);padding:8px 10px;border-radius:10px;min-width:120px}
+button.nav{background:transparent;border:1px solid rgba(201,162,74,0.06);color:var(--muted);padding:8px 10px;border-radius:10px}
+.calendar .day{min-height:84px;display:flex;align-items:center;justify-content:center;transition:all .18s ease;border-radius:12px}
+.calendar .day.taken{box-shadow:inset 0 -20px 40px rgba(8,90,60,0.12),0 6px 18px rgba(2,8,4,0.5)}
+.calendar .day.missed{box-shadow:inset 0 -20px 40px rgba(90,20,20,0.06),0 6px 18px rgba(2,6,4,0.4)}
+.calendar .day:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,0.6)}
+.calendar .day.taken::after{content:'\25CF';position:absolute;margin-top:36px;color:#f0f9f4;opacity:0.9}
+.calendar-panel{padding:18px}
+.calendar .weekdays{color:var(--gold);text-transform:uppercase;font-weight:600;padding:8px 0;text-align:center}
+.day{position:relative}
+
