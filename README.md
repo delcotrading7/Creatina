@@ -10,7 +10,9 @@ Calendario estático para registrar la creatina, con sincronización entre dispo
 4. Copia la **Project URL** y la clave **anon/public** (en algunos paneles aparece como **publishable key**). Pégalas en `supabase-config.js`, reemplazando `https://TU_PROYECTO.supabase.co` y `PEGA_AQUI_TU_ANON_PUBLIC_KEY`.
 5. Nunca pegues en el frontend una clave `service_role`, `secret` o privada. La URL y la clave anon/public están diseñadas para estar en el navegador; RLS protege las filas.
 
-La primera vez que una cuenta inicia sesión, los registros antiguos de `Creatinaaaa.calendar.v1` y `creatine.calendar.v1` se copian a esa cuenta sin reemplazar días que ya estén en la nube. Los cambios sin conexión quedan en una cola local y se envían al recuperar internet.
+La primera vez que una cuenta inicia sesión, los registros antiguos de `Creatinaaaa.calendar.v1` y `creatine.calendar.v1` disponibles en ese mismo sitio se copian a esa cuenta sin reemplazar días que ya estén en la nube. Los cambios sin conexión quedan en una cola local y se envían al recuperar internet.
+
+**Importante si la versión vieja se abrió como archivo `file://`:** el navegador separa esos datos de la dirección nueva de Netlify. Antes de dejar de usar el archivo local, pulsa **Descargar copia local**; luego, en el sitio publicado e iniciada la sesión, pulsa **Importar copia local** y selecciona el JSON descargado. Así se transfieren también esos datos antiguos.
 
 ## Publicar en Netlify desde GitHub
 

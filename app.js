@@ -17,6 +17,9 @@ const accountView = document.getElementById('accountView');
 const accountEmail = document.getElementById('accountEmail');
 const logoutButton = document.getElementById('logoutButton');
 const authMessage = document.getElementById('authMessage');
+const exportBackupButton = document.getElementById('exportBackup');
+const importBackupButton = document.getElementById('importBackup');
+const backupFileInput = document.getElementById('backupFile');
 
 let state = {};
 let base = new Date();
@@ -418,6 +421,45 @@ function configureAuth() {
   }).catch(error => showStatus(`No se pudo comprobar la sesión: ${error.message}`, 'error'));
 }
 
+function downloadBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'creatina-respaldo-local.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  authMessage.textContent = 'Se descargó una copia de los días guardados en este dispositivo.';
+}
+
+function importBackup(value) {
+  const imported = normalizeState(value);
+  const additions = Object.entries(imported).filter(([date]) =>
+    !Object.prototype.hasOwnProperty.call(state, date)
+  );
+  if (!additions.length) {
+    authMessage.textContent = 'La copia no tiene días nuevos para importar.';
+    return;
+  }
+
+  if (currentUser) {
+    const pending = readPending(currentUser.id);
+    for (const [date, status] of additions) {
+      state[date] = status;
+      pending[date] = status;
+    }
+    writeJson(cacheKey(currentUser.id), state);
+    writeJson(pendingKey(currentUser.id), pending);
+    if (navigator.onLine) void synchronize();
+    else showStatus('Sin conexión: la copia quedó guardada y se sincronizará al reconectar.', 'offline');
+  } else {
+    state = { ...imported, ...state };
+    writeJson(STORAGE_KEY, state);
+  }
+  render();
+  authMessage.textContent = `Se importaron ${additions.length} días nuevos.`;
+}
+
 function loadOfflineAccountCache() {
   const config = window.CREATINE_CONFIG || {};
   const id = localStorage.getItem(LAST_USER_KEY);
@@ -487,6 +529,20 @@ logoutButton.addEventListener('click', async () => {
   }
 });
 
+exportBackupButton.addEventListener('click', downloadBackup);
+importBackupButton.addEventListener('click', () => backupFileInput.click());
+backupFileInput.addEventListener('change', async () => {
+  const file = backupFileInput.files?.[0];
+  if (!file) return;
+  try {
+    importBackup(JSON.parse(await file.text()));
+  } catch (error) {
+    authMessage.textContent = `No se pudo importar la copia: ${error.message}`;
+  } finally {
+    backupFileInput.value = '';
+  }
+});
+
 prevBtn.addEventListener('click', () => changeMonth(-1));
 nextBtn.addEventListener('click', () => changeMonth(1));
 document.addEventListener('keydown', event => {
@@ -499,7 +555,12 @@ window.addEventListener('offline', () => {
 });
 window.addEventListener('online', () => {
   if (!client) loadSupabaseSdk();
-  else if (currentUser) void synchronize();
+  else if (currentUser) {
+    const user = currentUser;
+    void synchronize().then(() => {
+      if (currentUser?.id === user.id) subscribeToChanges(user);
+    });
+  }
   else showStatus('Conexión recuperada. Inicia sesión para sincronizar entre dispositivos.');
 });
 
