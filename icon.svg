@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fórmula química de la creatina">
   <rect width="512" height="512" rx="112" fill="#0a0a0a"/>
-  <rect x="102" y="126" width="308" height="276" rx="32" fill="#141414" stroke="#c9a24d" stroke-width="16"/>
-  <path d="M102 203h308" stroke="#c9a24d" stroke-width="16"/>
-  <path d="M180 98v64m152-64v64" stroke="#c9a24d" stroke-linecap="round" stroke-width="22"/>
-  <rect x="157" y="250" width="48" height="48" rx="12" fill="#c9a24d"/>
-  <rect x="232" y="250" width="48" height="48" rx="12" fill="#c9a24d" opacity=".58"/>
-  <rect x="307" y="250" width="48" height="48" rx="12" fill="#c9a24d" opacity=".3"/>
-  <rect x="157" y="326" width="48" height="40" rx="12" fill="#c9a24d" opacity=".3"/>
-  <rect x="232" y="326" width="48" height="40" rx="12" fill="#c9a24d"/>
-  <path d="m318 343 16 16 31-37" fill="none" stroke="#0a0a0a" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <rect x="10" y="10" width="492" height="492" rx="102" fill="none" stroke="#c9a24d" stroke-opacity=".35" stroke-width="4"/>
+  <g transform="translate(256 256) scale(1.0) translate(-248 -148)">
+    <path fill="none" stroke="#c9a24d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M145.5 127V66M156.5 127V66M151 127L100 155M151 127L202 155M221 186V224M240 155L291 127L361 166L409 139M355.5 166V224M366.5 166V224"/>
+    <g fill="#c9a24d" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="700">
+      <text x="137" y="58">NH</text>
+      <text x="94" y="179" text-anchor="end">H<tspan font-size="25" dy="8">2</tspan><tspan dy="-8">N</tspan></text>
+      <text x="221" y="179" text-anchor="middle">N</text>
+      <text x="207" y="259">CH<tspan font-size="25" dy="8">3</tspan></text>
+      <text x="361" y="259" text-anchor="middle">O</text>
+      <text x="415" y="138">OH</text>
+    </g>
+  </g>
 </svg>
