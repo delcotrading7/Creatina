@@ -57,6 +57,16 @@
     .backup-actions{display:flex;justify-content:center;gap:14px;margin-top:7px}
     .backup-button{padding:4px 2px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:10px;cursor:pointer}
     .backup-button:hover{color:var(--gold)}
+    .frame{display:flex;flex-direction:column}
+    .account-panel summary{list-style:none;cursor:default}
+    .account-panel summary::-webkit-details-marker{display:none}
+    .account-panel.is-compact{order:1;margin:6px 4px 0;padding:0;border:0;background:transparent}
+    .account-panel.is-compact summary{width:fit-content;max-width:100%;margin:0 auto;padding:6px 10px;cursor:pointer;opacity:.55}
+    .account-panel.is-compact summary:hover,.account-panel.is-compact[open] summary{opacity:1}
+    .account-panel.is-compact .connection-status{gap:6px;margin:0;font-size:10px}
+    .account-panel.is-compact .connection-status::before{flex-basis:5px;width:5px;height:5px;margin-top:5px}
+    .account-panel.is-compact .account-email{color:var(--muted);font-size:11px}
+    .account-panel.is-compact .auth-button{min-height:32px;padding:0 10px;font-size:11px}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     [hidden]{display:none!important}
     @media(max-width:360px){.login-form{flex-direction:column}.login-form .auth-button{width:100%}}
@@ -72,8 +82,8 @@
         <p>Un registro simple de tu constancia.</p>
       </header>
 
-      <section class="account-panel" aria-label="Cuenta y sincronización">
-        <p id="syncStatus" class="connection-status" role="status" aria-live="polite">Preparando sincronización…</p>
+      <details id="accountPanel" class="account-panel" aria-label="Cuenta y sincronización" open>
+        <summary id="accountSummary"><span id="syncStatus" class="connection-status" role="status" aria-live="polite">Preparando sincronización…</span></summary>
         <form id="loginForm" class="login-form">
           <label class="sr-only" for="emailInput">Tu correo electrónico</label>
           <input id="emailInput" type="email" autocomplete="email" placeholder="Tu correo electrónico" required>
@@ -89,7 +99,7 @@
           <button id="importBackup" class="backup-button" type="button">Importar copia local</button>
           <input id="backupFile" type="file" accept=".json,application/json" hidden>
         </div>
-      </section>
+      </details>
 
       <section aria-label="Calendario mensual">
         <header class="appbar">

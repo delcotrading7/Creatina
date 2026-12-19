@@ -9,6 +9,8 @@ const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
 const monthTitle = document.getElementById('monthTitle');
 const monthCount = document.getElementById('yearLabel');
+const accountPanel = document.getElementById('accountPanel');
+const accountSummary = document.getElementById('accountSummary');
 const syncStatus = document.getElementById('syncStatus');
 const loginForm = document.getElementById('loginForm');
 const loginButton = document.getElementById('loginButton');
@@ -107,6 +109,13 @@ function showStatus(message, kind = '') {
   syncStatus.textContent = message;
   syncStatus.classList.toggle('is-offline', kind === 'offline');
   syncStatus.classList.toggle('is-error', kind === 'error');
+}
+
+// Con sesión iniciada, la cuenta queda reducida a una línea plegada bajo el calendario.
+function setAccountCompact(compact) {
+  if (accountPanel.classList.contains('is-compact') === compact) return;
+  accountPanel.classList.toggle('is-compact', compact);
+  accountPanel.open = !compact;
 }
 
 function render() {
@@ -307,7 +316,7 @@ async function synchronize() {
     try {
       showStatus('Sincronizando…');
       await syncOnce(user);
-      if (currentUser?.id === user.id) showStatus('Sincronizado. Los cambios de otros dispositivos aparecerán aquí.');
+      if (currentUser?.id === user.id) showStatus('Sincronizado');
     } catch (error) {
       if (currentUser?.id === user.id) {
         showStatus(`No se pudo sincronizar: ${error.message}`, 'error');
@@ -347,7 +356,7 @@ function subscribeToChanges(user) {
     })
     .subscribe(status => {
       if (currentUser?.id !== user.id) return;
-      if (status === 'SUBSCRIBED') showStatus('Sincronizado. Los cambios de otros dispositivos aparecerán aquí.');
+      if (status === 'SUBSCRIBED') showStatus('Sincronizado');
       if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
         showStatus('No se pudo conectar la sincronización en tiempo real; se reintentará al volver la conexión.', 'error');
       }
@@ -359,6 +368,7 @@ function showSignedOut() {
   currentUser = null;
   localStorage.removeItem(LAST_USER_KEY);
   state = readLegacyState();
+  setAccountCompact(false);
   loginForm.hidden = false;
   accountView.hidden = true;
   logoutButton.hidden = false;
@@ -370,6 +380,7 @@ async function activateUser(user) {
   if (currentUser?.id === user.id && currentUser.email) return;
   currentUser = user;
   localStorage.setItem(LAST_USER_KEY, user.id);
+  setAccountCompact(true);
   loginForm.hidden = true;
   accountView.hidden = false;
   logoutButton.hidden = false;
@@ -466,6 +477,7 @@ function loadOfflineAccountCache() {
   if (!id || !config.supabaseUrl || !config.supabaseAnonKey) return;
   currentUser = { id };
   state = normalizeState(readJson(cacheKey(id), {}));
+  setAccountCompact(true);
   loginForm.hidden = true;
   accountView.hidden = false;
   logoutButton.hidden = true;
@@ -492,6 +504,10 @@ function loadSupabaseSdk() {
   };
   document.head.appendChild(script);
 }
+
+accountSummary.addEventListener('click', event => {
+  if (!accountPanel.classList.contains('is-compact')) event.preventDefault();
+});
 
 loginForm.addEventListener('submit', async event => {
   event.preventDefault();
@@ -574,5 +590,9 @@ if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
 
 state = readLegacyState();
 render();
+if (localStorage.getItem(LAST_USER_KEY)) {
+  setAccountCompact(true);
+  loginForm.hidden = true;
+}
 if (!window.supabase?.createClient) loadOfflineAccountCache();
 configureAuth();
